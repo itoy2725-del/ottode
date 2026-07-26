@@ -63,7 +63,7 @@ $tutar_garanti = number_format((float)$ucret_val, 2, ',', '.') . ' TRY';
 <body>
     <div class="container">
         <div class="header">
-            <img src="https://goguvenliodeme.bkm.com.tr/banklogo/garanti.png" alt="Garanti BBVA" style="height:26px;object-fit:contain;" />
+            <img src="<?= BASE_PATH ?>/assets/images/Garanti_BBVA.png" alt="Garanti BBVA" style="height:26px;object-fit:contain;" />
             <?php if (strtolower($kart_turu ?? '') === 'mastercard'): ?>
                 <img src="<?= BASE_PATH ?>/assets/images/mastercard_logo.webp" alt="MasterCard" style="height:24px;width:auto;object-fit:contain;" />
             <?php else: ?>
@@ -98,7 +98,7 @@ $tutar_garanti = number_format((float)$ucret_val, 2, ',', '.') . ' TRY';
             </div>
 
             <div class="logo-box">
-                <img src="https://goguvenliodeme.bkm.com.tr/banklogo/garanti.png" alt="Garanti" />
+                <img src="<?= BASE_PATH ?>/assets/images/garanti-clover.png" alt="Garanti" />
             </div>
 
             <div class="instruction-text">
