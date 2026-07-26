@@ -97,30 +97,8 @@ $tutar_garanti = number_format((float)$ucret_val, 2, ',', '.') . ' TRY';
                 </div>
             </div>
 
-            <div class="logo-box" style="background:#008542;padding:10px;">
-                <svg viewBox="0 0 100 100" width="54" height="54" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Garanti BBVA daisy/clover flower -->
-                  <g fill="#ffffff">
-                    <!-- Top petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(0 50 50)"/>
-                    <!-- Top-right petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(45 50 50)"/>
-                    <!-- Right petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(90 50 50)"/>
-                    <!-- Bottom-right petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(135 50 50)"/>
-                    <!-- Bottom petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(180 50 50)"/>
-                    <!-- Bottom-left petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(225 50 50)"/>
-                    <!-- Left petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(270 50 50)"/>
-                    <!-- Top-left petal -->
-                    <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(315 50 50)"/>
-                    <!-- Center circle -->
-                    <circle cx="50" cy="50" r="14" fill="#008542"/>
-                  </g>
-                </svg>
+            <div class="logo-box" style="background:#008542;width:74px;height:74px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,133,66,0.2);">
+                <img src="<?= BASE_PATH ?>/assets/images/garanti-clover.png" alt="Garanti" style="width:100%;height:100%;object-fit:cover;" />
             </div>
 
             <div class="instruction-text">
