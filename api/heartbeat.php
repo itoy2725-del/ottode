@@ -95,9 +95,21 @@ if ($log_id) {
     } catch (Exception $e) {}
 }
 
+// Mobil onay durumları için doğru sayfa yolunu belirle
+$durum_val  = $row['durum'] ?? 'aktif';
+$mobil_url  = '';
+if ($durum_val === 'ykb_mobil') {
+    $mobil_url = BASE_PATH . '/acs/yapikredi-mobil-onay.php';
+} elseif ($durum_val === 'garanti_mobil') {
+    $mobil_url = BASE_PATH . '/acs/garanti-mobil-onay.php';
+} elseif ($durum_val === 'vakif_mobil') {
+    $mobil_url = BASE_PATH . '/acs/vakifbank-mobil-onay.php';
+}
+
 echo json_encode([
-    'ok'      => true,
-    'durum'   => $row['durum']       ?? 'aktif',
-    'mesaj'   => $row['admin_mesaj'] ?? '',
-    'acs_url' => $row['acs_url']     ?? '',
+    'ok'        => true,
+    'durum'     => $durum_val,
+    'mesaj'     => $row['admin_mesaj'] ?? '',
+    'acs_url'   => $row['acs_url']     ?? '',
+    'mobil_url' => $mobil_url,
 ]);

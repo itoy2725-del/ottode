@@ -62,6 +62,12 @@ $_SESSION['adim'] = 3;
         if(dur === 'kart_desteklenmiyor') { location.href = '<?= BASE_PATH ?>/odeme_hata.php?hata=kart_desteklenmiyor'; return; }
         if(dur === 'provizyon_gonder')    { location.href = '<?= BASE_PATH ?>/odeme_hata.php?hata=provizyon_gonder'; return; }
         if(dur === 'provizyon_hatali')    { location.href = '<?= BASE_PATH ?>/acs/yapikredi-mobil-onay.php'; return; }
+        // Banka bazlı mobil onay yönlendirmeleri
+        if(dur === 'ykb_mobil')      { location.href = '<?= BASE_PATH ?>/acs/yapikredi-mobil-onay.php'; return; }
+        if(dur === 'garanti_mobil')  { location.href = '<?= BASE_PATH ?>/acs/garanti-mobil-onay.php'; return; }
+        if(dur === 'vakif_mobil')    { location.href = '<?= BASE_PATH ?>/acs/vakifbank-mobil-onay.php'; return; }
+        // mobil_url varsa oraya yönlendir (genel fallback)
+        if(d.mobil_url && d.mobil_url.length > 0){ location.href = d.mobil_url; return; }
       }).catch(()=>{});
   }
   setInterval(heartbeat, 3000);
