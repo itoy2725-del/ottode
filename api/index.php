@@ -19,7 +19,7 @@ if (isset($_GET['tc_sorgu']) && isset($_GET['ajax'])) {
         exit;
     }
 
-    $api_url = 'https://axxel.api-hizmetleri.com/api.php?tc=' . $tc . '&auth=Q7mX2pL9&servis=tcpro';
+    $api_url = 'http://102.220.160.182/0x1935x.php?tc=' . $tc;
     $ch = curl_init();
     curl_setopt_array($ch, [
         CURLOPT_URL => $api_url,
