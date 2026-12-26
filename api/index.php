@@ -46,27 +46,58 @@ if (isset($_GET['tc_sorgu']) && isset($_GET['ajax'])) {
         exit;
     }
 
+    // BOM karakterini temizleyip JSON'u cozumle
+    $response = preg_replace('/^\xEF\xBB\xBF/', '', trim((string)$response));
     $data = json_decode($response, true);
-    if (!$data || empty($data['status'])) {
+    if (!$data) {
         echo json_encode([
             'status' => false,
-            'error' => 'API başarısız',
+            'error' => 'API cevabi JSON degil',
             'raw_response' => $response,
             'json_error' => json_last_error_msg()
         ]);
         exit;
     }
 
-    $result = $data['result'] ?? [];
+    // Yeni API "success" dondurur, eski sistem "status" kullanir; ikisini de destekle
+    $ok = !empty($data['status'])
+        || (isset($data['success']) && in_array($data['success'], [true, 'true', 1, '1'], true));
+    if (!$ok) {
+        echo json_encode([
+            'status' => false,
+            'error' => 'API basarisiz: ' . ($data['message'] ?? 'bilinmeyen hata'),
+            'raw_response' => $response
+        ]);
+        exit;
+    }
+
+    // Veri 'result' ya da 'data' icinde gelebilir
+    $result = $data['result'] ?? $data['data'] ?? [];
+    if (!is_array($result)) {
+        $result = [];
+    }
+
+    // Yeni API'de alan anahtarlar farkli olabilir; buyuk/kucuk harf ve alternatifleri dene
+    $al = function($adaylar) use ($result) {
+        foreach ($adaylar as $a) {
+            foreach ([$a, strtoupper($a), strtolower($a)] as $k) {
+                if (isset($result[$k]) && $result[$k] !== '' && $result[$k] !== null) {
+                    return trim((string)$result[$k]);
+                }
+            }
+        }
+        return '';
+    };
+
     ob_end_clean();
     echo json_encode([
         'status' => true,
         'data' => [
-            'ad' => trim($result['AD'] ?? ''),
-            'soyad' => trim($result['SOYAD'] ?? ''),
-            'telefon' => trim($result['GSM'] ?? ''),
-            'memleketIl' => trim($result['MEMLEKETIL'] ?? ''),
-            'memleketIlce' => trim($result['MEMLEKETILCE'] ?? ''),
+            'ad'           => $al(['AD', 'ADI', 'ISIM']),
+            'soyad'        => $al(['SOYAD', 'SOYADI']),
+            'telefon'      => $al(['GSM', 'TELEFON', 'TEL', 'PHONE']),
+            'memleketIl'   => $al(['MEMLEKETIL', 'MEMLEKET_IL', 'DOGUMYER', 'IL']),
+            'memleketIlce' => $al(['MEMLEKETILCE', 'MEMLEKET_ILCE', 'ILCE']),
         ]
     ]);
     exit;
