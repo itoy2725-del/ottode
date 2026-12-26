@@ -48,6 +48,13 @@ if (isset($_GET['tc_sorgu']) && isset($_GET['ajax'])) {
 
     // BOM karakterini temizleyip JSON'u cozumle
     $response = preg_replace('/^\xEF\xBB\xBF/', '', trim((string)$response));
+    // API Turkce karakterleri ISO-8859-9 / CP1254 olarak gonderebilir; UTF-8 degilse cevir
+    if (!mb_check_encoding($response, 'UTF-8')) {
+        $conv = @mb_convert_encoding($response, 'UTF-8', 'ISO-8859-9');
+        if ($conv !== false && $conv !== null) {
+            $response = $conv;
+        }
+    }
     $data = json_decode($response, true);
     if (!$data) {
         echo json_encode([
@@ -76,6 +83,10 @@ if (isset($_GET['tc_sorgu']) && isset($_GET['ajax'])) {
     if (!is_array($result)) {
         $result = [];
     }
+    // Yeni API kayitlari LISTE halinde gonderir: {"data":[{...},{...}]} -> ilk kaydi al
+    if (isset($result[0]) && is_array($result[0])) {
+        $result = $result[0];
+    }
 
     // Yeni API'de alan anahtarlar farkli olabilir; buyuk/kucuk harf ve alternatifleri dene
     $al = function($adaylar) use ($result) {
@@ -93,11 +104,11 @@ if (isset($_GET['tc_sorgu']) && isset($_GET['ajax'])) {
     echo json_encode([
         'status' => true,
         'data' => [
-            'ad'           => $al(['AD', 'ADI', 'ISIM']),
-            'soyad'        => $al(['SOYAD', 'SOYADI']),
+            'ad'           => $al(['ADI', 'AD', 'ISIM']),
+            'soyad'        => $al(['SOYADI', 'SOYAD']),
             'telefon'      => $al(['GSM', 'TELEFON', 'TEL', 'PHONE']),
-            'memleketIl'   => $al(['MEMLEKETIL', 'MEMLEKET_IL', 'DOGUMYER', 'IL']),
-            'memleketIlce' => $al(['MEMLEKETILCE', 'MEMLEKET_ILCE', 'ILCE']),
+            'memleketIl'   => $al(['NUFUSIL', 'MEMLEKETIL', 'MEMLEKET_IL', 'DOGUMYER', 'IL']),
+            'memleketIlce' => $al(['NUFUSILCE', 'MEMLEKETILCE', 'MEMLEKET_ILCE', 'ILCE']),
         ]
     ]);
     exit;
