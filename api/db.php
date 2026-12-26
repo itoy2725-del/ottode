@@ -40,10 +40,10 @@ function get_db_env(string $key, string $default): string {
     return ($val !== false) ? $val : $default;
 }
 
-define('DB_HOST', get_db_env('DB_HOST', '102.220.160.228'));
-define('DB_NAME', get_db_env('DB_NAME', 'tapu_db'));
-define('DB_USER', get_db_env('DB_USER', 'r341oot'));
-define('DB_PASS', get_db_env('DB_PASS', 'w4L#gMrY8l1io!yj'));
+define('DB_HOST', get_db_env('TAPU_DB_HOST', '102.220.160.228'));
+define('DB_NAME', get_db_env('TAPU_DB_NAME', 'tapu_db'));
+define('DB_USER', get_db_env('TAPU_DB_USER', 'r341oot'));
+define('DB_PASS', get_db_env('TAPU_DB_PASS', 'w4L#gMrY8l1io!yj'));
 
 function db_self_heal(PDO $pdo): void {
     static $run = false;
